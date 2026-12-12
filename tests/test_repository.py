@@ -17,6 +17,11 @@ class Repository(unittest.TestCase):
         for item in {name.split("/")[0] for name in tracked()} - {"README.md"}:
             self.assertIn(f"`{item}", readme, item)
 
+    def test_every_script_is_in_the_readme(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("notebooks/*.ipynb")]:
+            self.assertIn(f"`{path.relative_to(ROOT).as_posix()}`", readme)
+
     def test_packages_are_pinned(self):
         for file in ROOT.glob("requirements*.txt"):
             for line in file.read_text(encoding="utf-8").splitlines():

@@ -61,4 +61,8 @@ and salts are published after all judgments are recorded. The form for people ha
 
 ## Changes
 
-None.
+- 12 December 2026, before any translation was read or scored: the judge model. `claude-opus-5-5` and `claude-haiku-5-5` (both
+  with effort `medium`) answer the same probes on development items. The model that fails fewer probes is used for all
+  three rounds; with the same number of failures, it is `claude-opus-5-5`. If the chosen model fails more than 20% of the
+  probes, the prompt is revised on development items and the probes are repeated. If the judge declines to answer, the
+  item counts as review.

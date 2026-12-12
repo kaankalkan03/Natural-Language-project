@@ -1,3 +1,5 @@
 # Data preparation and tests need only the Python standard library (3.10 or newer).
 # Scoring:
 sacrebleu==2.6.0
+# LLM judge:
+anthropic==2.20.0

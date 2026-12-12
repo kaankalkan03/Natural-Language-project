@@ -51,6 +51,10 @@ The translations run on a GPU: open `notebooks/run_baselines.ipynb` in Google Co
 | `scripts/prepare_data.py` | Cleaning, splitting by article, freezing |
 | `scripts/translate.py` | The direct and the pivot route |
 | `scripts/fetch_flores.py` | FLORES+ download |
+| `scripts/score.py` | BLEU and chrF++ with bootstrap intervals over articles |
+| `scripts/blinding.py` | Secret A/B order for the judge and for the forms |
+| `scripts/judge.py` | LLM judge: probes, three rounds, combination of the rounds |
+| `scripts/calibrate.py` | Blind forms for people, Cohen's kappa |
 | `notebooks/run_baselines.ipynb` | Colab notebook for all translation runs |
 | `tests/` | Unit tests |
 | `requirements.txt`, `requirements-translate.txt` | Pinned packages for scoring and for translation |
