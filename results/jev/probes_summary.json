@@ -1,0 +1,14 @@
+{
+  "passed": {
+    "wrong_number": "10/10",
+    "wrong_reference": "10/10",
+    "identical": "5/5",
+    "same_choice_after_swap": "8/10"
+  },
+  "failed_share": 0.057,
+  "model": "jev-1.14.0",
+  "prompt_version": "49f8c0f75ba4",
+  "review_below": 0.67,
+  "sent_to_review": 0,
+  "wrong_decisions": 0
+}

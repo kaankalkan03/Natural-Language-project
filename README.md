@@ -53,6 +53,18 @@ Without the 13 flagged test lines the main BLEU difference is -0.62 [-0.94, -0.2
 
 Judge: `claude-opus-5-5`, effort `medium`. Position flips: 1.0% of the judged pairs; conflicts with round 3: 26.4%; 4 identical pairs were not judged. Sign test on `judge_src`: p = 0.00216.
 
+### Jev as a second judge, 300 items
+
+| Answer | Rounds 1 and 2 agree | Round 3, reference shown | All three rounds agree |
+|---|---|---|---|
+| Direct better | 17.0% [12.6, 21.8] | 25.3% [20.1, 30.8] | 15.7% [11.4, 20.4] |
+| English pivot better | 16.7% [11.9, 21.6] | 25.7% [20.1, 31.5] | 15.3% [10.9, 20.0] |
+| Tie | 1.3% [0.3, 2.7] | 2.0% [0.7, 3.6] | 1.3% [0.3, 2.7] |
+| Review | 65.0% [59.3, 70.5] | 47.0% [41.9, 52.2] | 67.7% [62.0, 73.0] |
+| Direct − pivot | 0.3% [-7.2, 7.7] | -0.3% [-10.0, 9.4] | 0.3% [-6.8, 7.5] |
+
+Judge: `jev-1.14.0`; an answer with a probability below 0.67 counts as review. Agreement with the LLM judge (rounds 1 and 2): Cohen's kappa 0.25 on all four answers; on the 89 pairs that both decided, kappa 0.82. Position flips: 0.7%. Development probes: 0 wrong decisions, 0 of 25 sent to review.
+
 <!-- end of results -->
 
 ## Data
