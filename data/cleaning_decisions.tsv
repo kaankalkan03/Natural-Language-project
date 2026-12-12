@@ -1,0 +1,41 @@
+item_id	action	old	new	reason
+ntrex-0039	keep			18 is spelled out (hijdeh)
+ntrex-0046	drop			Kurmanji line covers only the time; the rest of the sentence was not translated
+ntrex-0049	drop			Turkish line holds only 'said'; its sentence is in another line, so the pair is misaligned
+ntrex-0056	keep_flagged			Kurmanji leaves out '48 hours', which the Turkish reference has
+ntrex-0060	keep_flagged			'w3i' is a typing error; the intended word is not certain, so it is not changed
+ntrex-0062	keep			3000 is written as '3 hezar'
+ntrex-0143	keep			3 p.m. and 15:00
+ntrex-0144	keep			3 p.m. and 15:00
+ntrex-0163	keep			Turkish is longer, same content as the English
+ntrex-0196	keep_flagged			Turkish reference adds the speaker from the context
+ntrex-0230	keep			100 percent is spelled out in Turkish
+ntrex-0277	keep_flagged			Kurmanji keeps 72 kilometres, Turkish keeps 45 miles
+ntrex-0427	drop			Same Kurmanji sentence as ntrex-0424
+ntrex-0463	keep			50th is spelled out (Pêncehemîn)
+ntrex-0471	keep			No. 1 is spelled out (yekem)
+ntrex-0498	keep			1 p.m. and 13:00
+ntrex-0609	keep			19th is spelled out (Nûzdehem)
+ntrex-0640	keep			SS19 is written as 2019 in Turkish
+ntrex-0651	keep			SS19 is written as 2019 in Turkish
+ntrex-0681	drop			The line is French in all three files
+ntrex-0696	keep			7 p.m. and 19:00
+ntrex-0702	repair	Rikeberiy7a	Rikeberiya	Stray digit inside a word; ntrex-0696 has the correct form
+ntrex-0703	keep			40 percent is spelled out in Turkish
+ntrex-0856	keep_flagged			Turkish reference has a reporting clause that the Kurmanji line lacks
+ntrex-0911	keep_flagged			Very short Kurmanji sentence with a much freer Turkish reference
+ntrex-0969	keep_flagged			Very short Kurmanji sentence with a much freer Turkish reference
+ntrex-0999	keep_flagged			Kurmanji leaves out the 2 of 'Nord Stream 2'
+ntrex-1018	keep			38 and 48 percent are spelled out in Turkish
+ntrex-1050	keep_flagged			Turkish reference adds the speaker and the interview from the context
+ntrex-1074	keep_flagged			Turkish reference adds the speaker from the context
+ntrex-1122	keep			6 a.m. is spelled out (şeş)
+ntrex-1126	keep_flagged			Turkish reference adds the speaker from the context
+ntrex-1147	keep_flagged			Turkish reference is an expanded paraphrase
+ntrex-1180	keep_flagged			Kurmanji shortens the quotation; Turkish reference adds the speaker
+ntrex-1248	keep_flagged			Turkish reference adds the speaker from the context
+ntrex-1260	keep_flagged			Turkish reference adds a clause about the player from the context
+ntrex-1381	keep			5.30 p.m. and 17:30
+ntrex-1603	repair	Padang1ê	Padangê	Stray digit inside a place name
+ntrex-1840	keep			Short sentence, same content
+ntrex-1965	keep			1-of-4 is spelled out in Turkish

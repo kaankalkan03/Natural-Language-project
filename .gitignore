@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# Local only: secrets, the A/B mappings before unblinding, downloaded FLORES+ text
+.env
+private/

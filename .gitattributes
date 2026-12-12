@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Raw files stay byte for byte as published (their SHA-256 is checked).
+data/raw/** -text
+*.png binary

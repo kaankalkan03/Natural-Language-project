@@ -1,0 +1,29 @@
+{
+  "seed": 20261212,
+  "lines_raw": 1997,
+  "lines_clean": 1993,
+  "dev": {
+    "items": 206,
+    "documents": 13
+  },
+  "test": {
+    "items": 1787,
+    "documents": 110
+  },
+  "judge_sample": "first 300 items of judge_order.ids",
+  "calibration": "first 100 judge items whose two translations differ",
+  "log_actions": {
+    "drop": 4,
+    "keep": 19,
+    "keep_flagged": 15,
+    "normalise": 606,
+    "repair": 2
+  },
+  "kept_with_flag": 15,
+  "sha256": {
+    "data/clean/ntrex.jsonl": "1b77f781aacb273ecb2f73c7baeeda37e8b51f01bc27910f9e6bb9f76e77afb5",
+    "data/frozen/dev.ids": "c6737457d98f5b89245961dfbfafb8f587d60b37b995312c79ca1077c15d4892",
+    "data/frozen/test.ids": "ee40a41a29f20a68a44194591d7efa3ecab5ebdebd578d5c988697427d6ca1a4",
+    "data/frozen/judge_order.ids": "ba1a6a45cee23b7c481b1a7c3062f8aa1dd7b8aa05aa2d5afabf78aff2c6d36a"
+  }
+}

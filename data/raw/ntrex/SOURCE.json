@@ -1,0 +1,13 @@
+{
+  "name": "NTREX-128",
+  "repository": "https://github.com/MicrosoftTranslator/NTREX",
+  "commit": "468c6b69c7f6a75d31d4743d9daba2af566cc18d",
+  "downloaded": "2026-12-12",
+  "licence": "CC BY-SA 4.0 (LICENSE.md in this folder)",
+  "sha256": {
+    "newstest2019-ref.kmr.txt": "e21e3b8cbae2c993008aa4f8ae96318b8b4b270400ea7cfcd90c1f1e283fa7b3",
+    "newstest2019-ref.tur.txt": "bd0c3978cb7d283ee5f8834d90a32fe2ffd0c71e4b133c677cff259d07a70ea9",
+    "newstest2019-src.eng.txt": "389e8f5796c66db4f646dfad33e1ec622d74767af5ef112b42a1f2cd814df3cc",
+    "DOCUMENT_IDS.tsv": "88a8b0ff1eae47e83f60dcde01075b8c87d75ced59ca09e0af1eb539958e05d5"
+  }
+}
