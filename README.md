@@ -89,6 +89,7 @@ pip install -r requirements.txt
 python scripts/score.py --set ntrex_test             # add --reverse for Turkish → Kurmanji
 python scripts/judge.py probes                       # needs Claude API access; also run, with --round 1, 2 and 3
 python scripts/judge.py consolidate
+python scripts/jev.py probes                         # needs TYPESAFE_API_KEY; then run and compare
 python scripts/calibrate.py kappa
 python scripts/report.py                             # writes the tables above
 ```
@@ -109,12 +110,14 @@ python scripts/report.py                             # writes the tables above
 | `scripts/score.py` | BLEU and chrF++ with bootstrap intervals over articles |
 | `scripts/blinding.py` | Secret A/B order for the judge and for the forms |
 | `scripts/judge.py` | LLM judge: probes, three rounds, combination of the rounds |
+| `scripts/jev.py` | Jev as a second judge, and its agreement with the LLM judge |
 | `scripts/calibrate.py` | Blind forms for people, Cohen's kappa |
 | `scripts/report.py` | Writes the result tables of this README |
 | `results/predictions/`, `results/runs/` | Both translations and the English step for every item; one run record per run |
 | `results/output_length.json` | Output limit chosen on the development items |
 | `results/metrics/` | Scores with intervals and signatures |
 | `results/judge/` | Answers of the judge, probes and summaries |
+| `results/jev/` | The same for Jev |
 | `eval/` | Blind forms for people, the SHA-256 values of the A/B mappings, and each mapping once its judgments are complete |
 | `notebooks/run_baselines.ipynb` | Colab notebook for all translation runs |
 | `tests/` | Unit tests |

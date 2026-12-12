@@ -111,7 +111,7 @@ class ClaudeJudge:
         return json.loads(next(block.text for block in response.content if block.type == "text")), meta
 
 
-def ask_all(jobs, judge, path, model=MODEL, workers=8):
+def ask_all(jobs, judge, path, model=MODEL, workers=8, version=None):
     """Run the open jobs {key: (system, message)} and add one line per answer to `path`."""
     done = {row["item_id"] for row in read_jsonl(path)} if path.exists() else set()
     todo = {key: job for key, job in jobs.items() if key not in done}
@@ -128,7 +128,7 @@ def ask_all(jobs, judge, path, model=MODEL, workers=8):
                 print(f"  {key}: {type(error).__name__}: {error}")
                 continue
             row = {"item_id": key} | answer | meta | {
-                "prompt_version": prompt_version(model),
+                "prompt_version": version or prompt_version(model),
                 "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
             file.flush()

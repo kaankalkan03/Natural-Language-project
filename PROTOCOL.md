@@ -66,3 +66,8 @@ and salts are published after all judgments are recorded. The form for people ha
   three rounds; with the same number of failures, it is `claude-opus-5-5`. If the chosen model fails more than 20% of the
   probes, the prompt is revised on development items and the probes are repeated. If the judge declines to answer, the
   item counts as review.
+- 13 December 2026, after the LLM judge had finished and its results were known: Jev (TypeSafe AI) is added as a second
+  judge. It sees the same 300 items in the same A/B order and the same three rounds, and the rounds are combined with the
+  same rules. Jev returns a probability for A, B and tie; an answer below 0.67 counts as review. This limit is the example
+  value of the TypeSafe documentation and was fixed before the first Jev answer. The LLM judge stays the main judge; Jev is
+  reported separately, with Cohen's kappa between the two.

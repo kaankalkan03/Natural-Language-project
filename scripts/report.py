@@ -95,6 +95,29 @@ def judge_part():
     return lines
 
 
+def jev_part():
+    data = load(RESULTS / "jev" / "summary.json")
+    if data is None:
+        return []
+    probes = load(RESULTS / "jev" / "probes_summary.json")
+    lines = ["", f"### Jev as a second judge, {data['items']} items", "",
+             "| Answer | Rounds 1 and 2 agree | Round 3, reference shown | All three rounds agree |", "|---|---|---|---|"]
+    names = {"direct": "Direct better", "pivot": "English pivot better", "tie": "Tie", "review": "Review",
+             "direct_minus_pivot": "Direct − pivot"}
+    for key, label in names.items():
+        lines.append(f"| {label} | " + " | ".join(
+            percent(data[part][key]) for part in ("judge_src", "round3", "judge_final")) + " |")
+    source = data["agreement_with_llm_judge"]["judge_src"]
+    decided, four = source["kappa_decided"], source["kappa_four_answers"]
+    lines += ["", f"Judge: `{data['model']}`; an answer with a probability below {data['review_below']} counts as review. "
+              f"Agreement with the LLM judge (rounds 1 and 2): Cohen's kappa {four['kappa']:.2f} on all four answers; "
+              f"on the {decided['items']} pairs that both decided, "
+              + (f"kappa {decided['kappa']:.2f}" if decided["kappa"] is not None else "kappa is not defined")
+              + f". Position flips: {100 * data['position_flip_share']:.1f}%. Development probes: "
+              f"{probes['wrong_decisions']} wrong decisions, {probes['sent_to_review']} of 25 sent to review."]
+    return lines
+
+
 def calibration_part():
     data = load(RESULTS / "calibration.json")
     if data is None:
@@ -123,7 +146,7 @@ def render(text):
         raise SystemExit("README.md must contain both markers once")
     before, rest = text.split(BEGIN)
     after = rest.split(END)[1]
-    body = "\n".join(metrics_part() + probes_part() + judge_part() + calibration_part())
+    body = "\n".join(metrics_part() + probes_part() + judge_part() + jev_part() + calibration_part())
     return f"{before}{BEGIN}\n\n{body}\n\n{END}{after}"
 
 
