@@ -6,8 +6,42 @@ We translate Northern Kurdish (Kurmanji, `kmr_Latn`) into Turkish (`tur_Latn`) w
 [`facebook/nllb-200-distilled-600M`](https://huggingface.co/facebook/nllb-200-distilled-600M), in two ways: **directly**,
 and **through English**. Only the route changes; the model, the sentences and the decoding settings stay the same.
 
-> **Status, 12 December 2026:** the test items and the evaluation rules are frozen. No translation has been produced yet.
-> Results will be added here from the files in `results/`.
+> **Status, 12 December 2026:** translations and automatic scores of the main test set are done. The three judge rounds
+> and the labels by people are not finished yet.
+
+## Results
+
+<!-- results: written by scripts/report.py -->
+
+### BLEU and chrF++
+
+95% intervals from resampled articles. A negative difference means that the English pivot scores higher.
+
+| Set | Metric | Direct | English pivot | Direct − pivot |
+|---|---|---|---|---|
+| NTREX-128, Kurmanji → Turkish | BLEU | 8.12 [7.45, 8.83] | 8.77 [8.08, 9.45] | -0.65 [-0.94, -0.29] |
+| NTREX-128, Kurmanji → Turkish | chrF++ | 33.91 [33.03, 34.78] | 35.28 [34.41, 36.18] | -1.37 [-1.70, -1.03] |
+| FLORES+, Kurmanji → Turkish | BLEU | 10.65 [9.84, 11.48] | 11.24 [10.42, 12.12] | -0.59 [-1.18, 0.01] |
+| FLORES+, Kurmanji → Turkish | chrF++ | 37.16 [36.28, 37.96] | 37.99 [37.02, 38.94] | -0.83 [-1.40, -0.22] |
+| NTREX-128, Turkish → Kurmanji (diagnostic, not calibrated) | BLEU | 6.29 [5.81, 6.78] | 6.83 [6.32, 7.35] | -0.54 [-0.81, -0.29] |
+| NTREX-128, Turkish → Kurmanji (diagnostic, not calibrated) | chrF++ | 32.13 [31.34, 32.90] | 33.08 [32.30, 33.79] | -0.95 [-1.25, -0.66] |
+
+| Set | Items | Same text from both routes | Cut off: direct / pivot step 1 / pivot step 2 |
+|---|---|---|---|
+| NTREX-128, Kurmanji → Turkish | 1,787 | 32 | 8 / 2 / 0 |
+| FLORES+, Kurmanji → Turkish | 1,012 | 5 | 8 / 0 / 1 |
+| NTREX-128, Turkish → Kurmanji (diagnostic, not calibrated) | 1,787 | 35 | 43 / 3 / 23 |
+
+Without the 13 flagged test lines the main BLEU difference is -0.62 [-0.94, -0.26]. Signatures: `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0` and `nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0`.
+
+### Choosing the judge (development items)
+
+| Model | Changed number found | Wrong reference not followed | Same text is a tie | Same choice after A/B swap | Failed |
+|---|---|---|---|---|---|
+| `claude-opus-5-5` | 10/10 | 10/10 | 5/5 | 10/10 | 0.0% |
+| `claude-haiku-5-5` | 10/10 | 10/10 | 5/5 | 9/10 | 2.9% |
+
+<!-- end of results -->
 
 ## Data
 
@@ -36,7 +70,16 @@ python scripts/prepare_data.py     # clean, split and freeze the data (standard 
 python -m unittest                 # tests, including a rebuild of the frozen files
 ```
 
-The translations run on a GPU: open `notebooks/run_baselines.ipynb` in Google Colab and run it from top to bottom.
+The translations run on a GPU: open `notebooks/run_baselines.ipynb` in Google Colab and run it from top to bottom. Then:
+
+```
+pip install -r requirements.txt
+python scripts/score.py --set ntrex_test             # add --reverse for Turkish → Kurmanji
+python scripts/judge.py probes                       # needs Claude API access; also run, with --round 1, 2 and 3
+python scripts/judge.py consolidate
+python scripts/calibrate.py kappa
+python scripts/report.py                             # writes the tables above
+```
 
 ## What is in this repository
 
@@ -55,6 +98,12 @@ The translations run on a GPU: open `notebooks/run_baselines.ipynb` in Google Co
 | `scripts/blinding.py` | Secret A/B order for the judge and for the forms |
 | `scripts/judge.py` | LLM judge: probes, three rounds, combination of the rounds |
 | `scripts/calibrate.py` | Blind forms for people, Cohen's kappa |
+| `scripts/report.py` | Writes the result tables of this README |
+| `results/predictions/`, `results/runs/` | Both translations and the English step for every item; one run record per run |
+| `results/output_length.json` | Output limit chosen on the development items |
+| `results/metrics/` | Scores with intervals and signatures |
+| `results/judge/` | Answers of the judge, probes and summaries |
+| `eval/` | Blind forms for people and the SHA-256 values of the A/B mappings |
 | `notebooks/run_baselines.ipynb` | Colab notebook for all translation runs |
 | `tests/` | Unit tests |
 | `requirements.txt`, `requirements-translate.txt` | Pinned packages for scoring and for translation |

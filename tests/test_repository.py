@@ -22,6 +22,11 @@ class Repository(unittest.TestCase):
         for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("notebooks/*.ipynb")]:
             self.assertIn(f"`{path.relative_to(ROOT).as_posix()}`", readme)
 
+    def test_result_tables_are_up_to_date(self):
+        import report
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(report.render(text), text)
+
     def test_packages_are_pinned(self):
         for file in ROOT.glob("requirements*.txt"):
             for line in file.read_text(encoding="utf-8").splitlines():
