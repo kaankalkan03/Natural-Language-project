@@ -1,0 +1,6 @@
+# Translation with NLLB (Google Colab GPU, notebooks/run_baselines.ipynb)
+torch==2.14.1
+transformers==5.23.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==1.33.0

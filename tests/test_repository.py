@@ -1,0 +1,39 @@
+import json
+import re
+import subprocess
+import unittest
+
+from tests import ROOT
+
+
+def tracked():
+    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
+    return out.stdout.split("\n")[:-1]
+
+
+class Repository(unittest.TestCase):
+    def test_every_root_item_is_in_the_readme(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for item in {name.split("/")[0] for name in tracked()} - {"README.md"}:
+            self.assertIn(f"`{item}", readme, item)
+
+    def test_packages_are_pinned(self):
+        for file in ROOT.glob("requirements*.txt"):
+            for line in file.read_text(encoding="utf-8").splitlines():
+                if line.strip() and not line.startswith("#"):
+                    self.assertRegex(line, r"^[\w.-]+==[\w.]+$")
+
+    def test_no_secret_cache_or_private_file(self):
+        keys = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-ant-[A-Za-z0-9-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}")
+        for name in tracked():
+            self.assertNotRegex(name, r"__pycache__|\.pyc$|^private/|\.bin$|\.safetensors$")
+            self.assertIsNone(keys.search((ROOT / name).read_bytes()), name)
+
+    def test_notebooks_are_stored_without_output(self):
+        for path in ROOT.glob("notebooks/*.ipynb"):
+            for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
+                self.assertFalse(cell.get("outputs"), path.name)
+
+
+if __name__ == "__main__":
+    unittest.main()
