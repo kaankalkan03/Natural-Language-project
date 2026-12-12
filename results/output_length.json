@@ -1,0 +1,9 @@
+{
+  "checked_with": 96,
+  "cut_share": {
+    "direct": 0.0,
+    "pivot_step1": 0.0,
+    "pivot_step2": 0.0
+  },
+  "max_new_tokens": 96
+}

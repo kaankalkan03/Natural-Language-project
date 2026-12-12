@@ -1,0 +1,31 @@
+{
+  "set": "ntrex_test",
+  "direction": "tur-kmr",
+  "items": 1787,
+  "date": "2026-12-12T19:44:08+00:00",
+  "seconds": 284,
+  "repository_commit": "b78783b3f2157529b4d783086f0c997831f6675c",
+  "frozen_manifest_sha256": "99c73683900f1ff3a8dd7b55491dc808c26c53b64646b5e32e8c4895012850f7",
+  "model": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "dtype": "float32",
+  "seed": 20261212,
+  "decoding": {
+    "num_beams": 4,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "batch_size": 16
+  },
+  "cut_share": {
+    "direct": 0.024062674874090653,
+    "pivot_step1": 0.0016787912702853946,
+    "pivot_step2": 0.012870733072188025
+  },
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.23.0",
+    "tokenizers": "0.23.3"
+  },
+  "device": "NVIDIA A100-SXM4-80GB"
+}

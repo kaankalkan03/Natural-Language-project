@@ -1,0 +1,14 @@
+{
+  "passed": {
+    "wrong_number": "10/10",
+    "wrong_reference": "10/10",
+    "identical": "5/5",
+    "same_choice_after_swap": "10/10"
+  },
+  "failed_share": 0.0,
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "prompt_version": "a036925cbae2",
+  "input_tokens": 48710,
+  "output_tokens": 24105
+}
