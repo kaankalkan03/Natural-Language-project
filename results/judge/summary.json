@@ -1,0 +1,142 @@
+{
+  "items": 300,
+  "identical": 4,
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "prompt_version": "a036925cbae2",
+  "position_flip_share": 0.01,
+  "rounds_1_and_2_differ_share": 0.162,
+  "conflict_share": 0.264,
+  "judge_src": {
+    "direct": {
+      "share": 0.257,
+      "interval": [
+        0.205,
+        0.306
+      ]
+    },
+    "pivot": {
+      "share": 0.403,
+      "interval": [
+        0.341,
+        0.471
+      ]
+    },
+    "tie": {
+      "share": 0.173,
+      "interval": [
+        0.13,
+        0.218
+      ]
+    },
+    "review": {
+      "share": 0.167,
+      "interval": [
+        0.126,
+        0.212
+      ]
+    },
+    "direct_minus_pivot": {
+      "share": -0.147,
+      "interval": [
+        -0.254,
+        -0.044
+      ]
+    },
+    "counts": {
+      "direct": 77,
+      "pivot": 121,
+      "tie": 52,
+      "review": 50
+    },
+    "sign_test_p": 0.00216
+  },
+  "judge_final": {
+    "direct": {
+      "share": 0.23,
+      "interval": [
+        0.18,
+        0.281
+      ]
+    },
+    "pivot": {
+      "share": 0.363,
+      "interval": [
+        0.298,
+        0.433
+      ]
+    },
+    "tie": {
+      "share": 0.143,
+      "interval": [
+        0.105,
+        0.184
+      ]
+    },
+    "review": {
+      "share": 0.263,
+      "interval": [
+        0.212,
+        0.317
+      ]
+    },
+    "direct_minus_pivot": {
+      "share": -0.133,
+      "interval": [
+        -0.236,
+        -0.033
+      ]
+    },
+    "counts": {
+      "direct": 69,
+      "pivot": 109,
+      "tie": 43,
+      "review": 79
+    },
+    "sign_test_p": 0.00335
+  },
+  "round3": {
+    "direct": {
+      "share": 0.283,
+      "interval": [
+        0.229,
+        0.338
+      ]
+    },
+    "pivot": {
+      "share": 0.43,
+      "interval": [
+        0.367,
+        0.497
+      ]
+    },
+    "tie": {
+      "share": 0.283,
+      "interval": [
+        0.233,
+        0.335
+      ]
+    },
+    "review": {
+      "share": 0.003,
+      "interval": [
+        0.0,
+        0.011
+      ]
+    },
+    "direct_minus_pivot": {
+      "share": -0.147,
+      "interval": [
+        -0.259,
+        -0.042
+      ]
+    },
+    "counts": {
+      "direct": 85,
+      "pivot": 129,
+      "tie": 85,
+      "review": 1
+    },
+    "sign_test_p": 0.0032
+  }
+}

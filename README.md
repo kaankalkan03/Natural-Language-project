@@ -6,8 +6,8 @@ We translate Northern Kurdish (Kurmanji, `kmr_Latn`) into Turkish (`tur_Latn`) w
 [`facebook/nllb-200-distilled-600M`](https://huggingface.co/facebook/nllb-200-distilled-600M), in two ways: **directly**,
 and **through English**. Only the route changes; the model, the sentences and the decoding settings stay the same.
 
-> **Status, 12 December 2026:** translations and automatic scores of the main test set are done. The three judge rounds
-> and the labels by people are not finished yet.
+> **Status, 12 December 2026:** translations, automatic scores and the three judge rounds are done. The labels by people are
+> not finished yet, so the judge is not calibrated against a Kurmanji reader so far.
 
 ## Results
 
@@ -40,6 +40,18 @@ Without the 13 flagged test lines the main BLEU difference is -0.62 [-0.94, -0.2
 |---|---|---|---|---|---|
 | `claude-opus-5-5` | 10/10 | 10/10 | 5/5 | 10/10 | 0.0% |
 | `claude-haiku-5-5` | 10/10 | 10/10 | 5/5 | 9/10 | 2.9% |
+
+### LLM judge, 300 items
+
+| Answer | Rounds 1 and 2 agree (`judge_src`) | Round 3, reference shown | All three rounds agree (`judge_final`) |
+|---|---|---|---|
+| Direct better | 25.7% [20.5, 30.6] | 28.3% [22.9, 33.8] | 23.0% [18.0, 28.1] |
+| English pivot better | 40.3% [34.1, 47.1] | 43.0% [36.7, 49.7] | 36.3% [29.8, 43.3] |
+| Tie | 17.3% [13.0, 21.8] | 28.3% [23.3, 33.5] | 14.3% [10.5, 18.4] |
+| Review | 16.7% [12.6, 21.2] | 0.3% [0.0, 1.1] | 26.3% [21.2, 31.7] |
+| Direct − pivot | -14.7% [-25.4, -4.4] | -14.7% [-25.9, -4.2] | -13.3% [-23.6, -3.3] |
+
+Judge: `claude-opus-5-5`, effort `medium`. Position flips: 1.0% of the judged pairs; conflicts with round 3: 26.4%; 4 identical pairs were not judged. Sign test on `judge_src`: p = 0.00216.
 
 <!-- end of results -->
 
@@ -103,7 +115,7 @@ python scripts/report.py                             # writes the tables above
 | `results/output_length.json` | Output limit chosen on the development items |
 | `results/metrics/` | Scores with intervals and signatures |
 | `results/judge/` | Answers of the judge, probes and summaries |
-| `eval/` | Blind forms for people and the SHA-256 values of the A/B mappings |
+| `eval/` | Blind forms for people, the SHA-256 values of the A/B mappings, and each mapping once its judgments are complete |
 | `notebooks/run_baselines.ipynb` | Colab notebook for all translation runs |
 | `tests/` | Unit tests |
 | `requirements.txt`, `requirements-translate.txt` | Pinned packages for scoring and for translation |
