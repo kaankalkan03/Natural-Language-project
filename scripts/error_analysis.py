@@ -40,15 +40,18 @@ EXAMPLES = [
     ("ntrex-0453", "Pivot better", "The direct route repeats one name until the output limit. Going through English gives a "
                                    "complete sentence."),
     ("ntrex-0825", "Pivot better", "The source uses “security system” for the immune system. The direct route translates it "
-                                   "word by word and turns the patient's body into a corpse (*ceset*); the pivot gets both right."),
-    ("ntrex-0308", "Pivot better", "The direct route reads *pêncşem* (Thursday; *pênc* = five) as “the fifth day”."),
+                                   "word by word and turns the patient's body into a corpse (*ceset*); the pivot gets both right. "
+                                   "Its cells are “alerted”, though, where the English original says “altering”."),
+    ("ntrex-0308", "Pivot better", "The direct route reads *pêncşem* (Thursday; *pênc* = five) as “the fifth day”. The pivot "
+                                   "keeps the day, but says “Therefore” where the English original has “Before then”."),
     ("ntrex-1855", "Direct better", "Step 1 turns *pireyan* (bridges) into “pigs”, and step 2 translates the wrong word "
                                     "faithfully. Both routes read *şîn dikin* (mourn) as the colour blue."),
     ("ntrex-0205", "Direct better", "The saved English is right (10 inches). Step 2 changes it to 10 centimetres."),
     ("ntrex-1842", "Direct better", "*te* is “you” for one person. English “you” does not show this, and step 2 chooses the "
-                                    "plural or polite form (*yanınızda*)."),
-    ("ntrex-1584", "Both wrong", "*Roja îniyê* is Friday; both routes say Monday. The pivot also drops the earthquake, and the "
-                                 "direct route says that an earthquake is expected."),
+                                    "plural or polite form (*yanınızda*). This follows from the Kurmanji source; the Turkish "
+                                    "reference is worded differently and does not show it."),
+    ("ntrex-1584", "Both wrong", "*Roja îniyê* is Friday; both routes say Monday. The pivot also drops the earthquake and the "
+                                 "tsunami, and the direct route says that they are expected."),
     ("ntrex-1248", "Both wrong", "*Mayîn* (staying, living) is read as “mining” on both routes."),
 ]
 
@@ -242,7 +245,8 @@ def render(rows, lines, data):
     out += ["", "## 4. Examples", "",
             "Chosen by hand from the judged items to show different kinds of error, so they are not a random sample. The comments "
             "were drafted with an AI assistant from the English original, the Turkish reference and the judge's notes; no "
-            "Kurmanji reader has checked them.", ""]
+            "Kurmanji reader has checked them. Two team members reviewed the examples (see `contributions/`), and four comments were "
+            "completed after that.", ""]
     for item, kind, comment in EXAMPLES:
         row, line = by_id[item], lines[item]
         out += [f"**{item}: {kind.lower()}.** {comment}", "", "| | |", "|---|---|",

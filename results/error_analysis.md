@@ -50,7 +50,7 @@ On the 178 judged pairs where all three rounds of the judge chose the same route
 
 ## 4. Examples
 
-Chosen by hand from the judged items to show different kinds of error, so they are not a random sample. The comments were drafted with an AI assistant from the English original, the Turkish reference and the judge's notes; no Kurmanji reader has checked them.
+Chosen by hand from the judged items to show different kinds of error, so they are not a random sample. The comments were drafted with an AI assistant from the English original, the Turkish reference and the judge's notes; no Kurmanji reader has checked them. Two team members reviewed the examples (see `contributions/`), and four comments were completed after that.
 
 **ntrex-0453: pivot better.** The direct route repeats one name until the output limit. Going through English gives a complete sentence.
 
@@ -63,7 +63,7 @@ Chosen by hand from the judged items to show different kinds of error, so they a
 | Pivot, step 1 | The show's co-creator announced that "Kanye West" will take the place of "Ariana Grande" who quit her program for emotional reasons. |
 | Pivot, step 2 | Şovun ortak yaratıcısı, "Kanye West", duygusal nedenlerden dolayı programını terk eden "Ariana Grande" nin yerini alacağını duyurdu. |
 
-**ntrex-0825: pivot better.** The source uses “security system” for the immune system. The direct route translates it word by word and turns the patient's body into a corpse (*ceset*); the pivot gets both right.
+**ntrex-0825: pivot better.** The source uses “security system” for the immune system. The direct route translates it word by word and turns the patient's body into a corpse (*ceset*); the pivot gets both right. Its cells are “alerted”, though, where the English original says “altering”.
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ Chosen by hand from the judged items to show different kinds of error, so they a
 | Pivot, step 1 | This method involves removing immune system cells from the patient's body that are alerted in the lab |
 | Pivot, step 2 | Bu yöntem, laboratuvarda uyarılan bağışıklık sisteminin hücrelerini hastanın vücudundan çıkarmayı içerir. |
 
-**ntrex-0308: pivot better.** The direct route reads *pêncşem* (Thursday; *pênc* = five) as “the fifth day”.
+**ntrex-0308: pivot better.** The direct route reads *pêncşem* (Thursday; *pênc* = five) as “the fifth day”. The pivot keeps the day, but says “Therefore” where the English original has “Before then”.
 
 | | |
 |---|---|
@@ -107,7 +107,7 @@ Chosen by hand from the judged items to show different kinds of error, so they a
 | Pivot, step 1 | Rosa will rain up to 10 inches on Monday in some parts of Mexico. |
 | Pivot, step 2 | Rosa Pazartesi günü Meksika'nın bazı yerlerinde 10 santimetre kadar yağmur yağacak. |
 
-**ntrex-1842: direct better.** *te* is “you” for one person. English “you” does not show this, and step 2 chooses the plural or polite form (*yanınızda*).
+**ntrex-1842: direct better.** *te* is “you” for one person. English “you” does not show this, and step 2 chooses the plural or polite form (*yanınızda*). This follows from the Kurmanji source; the Turkish reference is worded differently and does not show it.
 
 | | |
 |---|---|
@@ -118,7 +118,7 @@ Chosen by hand from the judged items to show different kinds of error, so they a
 | Pivot, step 1 | I will be with you soon. |
 | Pivot, step 2 | Yakında yanınızda olacağım. |
 
-**ntrex-1584: both wrong.** *Roja îniyê* is Friday; both routes say Monday. The pivot also drops the earthquake, and the direct route says that an earthquake is expected.
+**ntrex-1584: both wrong.** *Roja îniyê* is Friday; both routes say Monday. The pivot also drops the earthquake and the tsunami, and the direct route says that they are expected.
 
 | | |
 |---|---|
