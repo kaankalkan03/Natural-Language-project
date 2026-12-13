@@ -105,7 +105,7 @@ and eight examples with the source, both translations and the saved English.
 
 ## Why these metrics
 
-- **BLEU is the floor.** It counts exact word sequences. Turkish puts much of its grammar into suffixes, so a correct stem with
+- **BLEU is only a baseline,** the minimum that we report. It counts exact word sequences. Turkish puts much of its grammar into suffixes, so a correct stem with
   another correct ending counts as a wrong word, and there is only one reference. We use BLEU to compare two routes on the same
   sentences, not to say how good a translation is, and never across languages.
 - **chrF++ for word forms.** It compares characters and short word sequences, so a nearly correct word form earns part of the
@@ -114,8 +114,11 @@ and eight examples with the source, both translations and the saved English.
 - **An LLM judge for meaning.** It reads the Kurmanji source, not only the reference, and has to name the units of meaning before
   it decides. Three rounds (first order, swapped order, with the reference) show whether it follows the position or the
   reference. “Review” is an allowed answer, because a forced choice would hide doubt.
-- **Cohen's kappa for agreement.** Two raters who choose between two routes agree often by chance. Kappa removes that share;
-  plain agreement does not.
+- **Jev as a second judge.** Jev (TypeSafe AI) is a judge model that returns a probability with each answer. It shows whether the
+  result depends on one judge. It can also hold back: we count an answer below a probability of 0.67 as “review”.
+- **Cohen's kappa for agreement.** With few possible answers, two raters often agree by chance. Kappa removes that share; plain
+  agreement does not. We report it on all four answers (direct, pivot, tie, review) and on the pairs where both raters chose a
+  route.
 - **Intervals from whole articles.** Sentences of one article share names and topic, so they are not independent. We resample
   articles and keep both translations of a sentence together.
 - **Not used:** learned metrics such as COMET. We know of no check of their quality for Kurmanji sources, so they would need
