@@ -1,0 +1,1 @@
+I checked the numbers in data/README.md against the files in the data folder. The three raw files have 1,997 lines each, clean/ntrex.jsonl has 1,993 lines, test.ids has 1,787 and dev.ids has 206. cleaning_decisions.tsv has 40 decisions and one header line. I did not find any wrong numbers, so I did not change the README.
