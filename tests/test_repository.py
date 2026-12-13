@@ -7,8 +7,9 @@ from tests import ROOT
 
 
 def tracked():
-    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
-    return out.stdout.split("\n")[:-1]
+    # -z: names with other letters than ASCII are not quoted
+    out = subprocess.run(["git", "ls-files", "-coz", "--exclude-standard"], cwd=ROOT, capture_output=True)
+    return out.stdout.decode("utf-8").split("\0")[:-1]
 
 
 class Repository(unittest.TestCase):
@@ -26,6 +27,17 @@ class Repository(unittest.TestCase):
         import report
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertEqual(report.render(text), text)
+
+    def test_counts_in_the_data_readme(self):
+        text = (ROOT / "data" / "README.md").read_text(encoding="utf-8")
+        made = json.loads((ROOT / "data" / "frozen" / "manifest.json").read_text(encoding="utf-8"))
+        log = made["log_actions"]
+        for part in (f"{made['lines_raw']:,} aligned lines", f"{made['lines_clean']:,} cleaned sentences",
+                     f"{made['dev']['items']} development sentences ({made['dev']['documents']} articles)",
+                     f"{made['test']['items']:,} test sentences ({made['test']['documents']} articles)",
+                     f"touched {log['normalise']} fields", f"{log['drop']} removed", f"{log['repair']} typing",
+                     f"{log['keep_flagged']} kept with a flag", f"{log['keep']} kept without one"):
+            self.assertIn(part, text)
 
     def test_packages_are_pinned(self):
         for file in ROOT.glob("requirements*.txt"):

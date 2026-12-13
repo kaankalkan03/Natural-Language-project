@@ -35,6 +35,38 @@ def percent(entry):
     return f"{100 * entry['share']:.1f}% [{low}, {high}]"
 
 
+def summary_part():
+    metrics = {name: load(RESULTS / "metrics" / f"{name}.json") for name, _ in SETS}
+    judge, jev = (load(RESULTS / name / "summary.json") for name in ("judge", "jev"))
+    errors, people = load(RESULTS / "error_analysis.json"), load(RESULTS / "calibration.json")
+    if not all((*metrics.values(), judge, jev, errors)):
+        return []
+
+    def difference(name):
+        return span(metrics[name]["all_items"]["scores"]["bleu"]["difference"])
+
+    def share(data, key):
+        return f"{100 * data['judge_src'][key]['share']:.1f}%"
+
+    unit, friday, saturday = errors["judge_units"], errors["weekdays"]["Friday"], errors["weekdays"]["Saturday"]
+    lines = [
+        "### In short", "",
+        f"- **Going through English scores slightly higher.** BLEU, direct − pivot: {difference('ntrex_test_kmr-tur')} on "
+        f"NTREX-128 and {difference('flores_devtest_kmr-tur')} on FLORES+.",
+        f"- **One judge agrees, the other does not.** Claude Opus 5.5 prefers the pivot ({share(judge, 'pivot')} against "
+        f"{share(judge, 'direct')}). Jev sees no difference ({share(jev, 'pivot')} against {share(jev, 'direct')}) and sends "
+        f"{share(jev, 'review')} of the items to review.",
+        f"- **Neither route is good enough to use without a person.** The judge marks {100 * unit['direct']['kept']['share']:.1f}% "
+        f"(direct) and {100 * unit['pivot']['kept']['share']:.1f}% (pivot) of the meaning units as kept.",
+        f"- **Friday disappears.** Only {friday['right']['direct']} of {friday['items']} Friday sentences keep the day on the "
+        f"direct route, and {friday['right']['pivot']} on the pivot; for Saturday it is {saturday['right']['direct']} and "
+        f"{saturday['right']['pivot']} of {saturday['items']}.",
+    ]
+    if not people or not any(row["kind"] == "bilingual" for row in people["judge"].values()):
+        lines.append("- **Missing:** no person who reads Kurmanji has checked the judge, so its answers are not calibrated.")
+    return lines + [""]
+
+
 def metrics_part():
     lines = ["### BLEU and chrF++", "",
              "95% intervals from resampled articles. A negative difference means that the English pivot scores higher.", "",
@@ -146,7 +178,7 @@ def render(text):
         raise SystemExit("README.md must contain both markers once")
     before, rest = text.split(BEGIN)
     after = rest.split(END)[1]
-    body = "\n".join(metrics_part() + probes_part() + judge_part() + jev_part() + calibration_part())
+    body = "\n".join(summary_part() + metrics_part() + probes_part() + judge_part() + jev_part() + calibration_part())
     return f"{before}{BEGIN}\n\n{body}\n\n{END}{after}"
 
 
